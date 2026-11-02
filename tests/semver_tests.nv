@@ -251,3 +251,26 @@ fn lowest_of(texts: [Str]) -> Str
         if cmp(t, best) < 0
             best = t
     best
+
+@test
+fn test_the_corners_of_the_requirement_grammar() [io]
+    // Text that is not a version answers no, whatever the requirement.
+    test.assert_eq(semver.satisfies("*", "v1.2.3"), false)
+
+    // A lone `x` is the wildcard with nothing written before it.
+    test.assert_eq(semver.satisfies("x", "9.9.9"), true)
+    test.assert_eq(semver.satisfies("X", "0.0.1"), true)
+
+    // More than three parts is not a version tail, and neither is a
+    // wildcard behind a part that is not digits.
+    test.assert_eq(semver.requirement_ok("1.2.3.4"), false)
+    test.assert_eq(semver.requirement_ok("a.x"), false)
+    test.assert_eq(semver.satisfies("a.x", "1.2.3"), false)
+
+    // A tilde requirement written against a prerelease opts into the
+    // prereleases of that triple, as a caret does.
+    test.assert_eq(semver.satisfies("~1.1.0-alpha", "1.1.0-beta"), true)
+
+    // A wildcard names no base, so it never opts into a prerelease.
+    test.assert_eq(semver.satisfies("1.x", "1.2.0-alpha"), false)
+    test.assert_eq(semver.satisfies("1.2.x", "1.2.0-alpha"), false)
