@@ -4,11 +4,13 @@ Newest first.  Below `1.0.0` a breaking change bumps the **minor**
 number and a compatible one the **patch**.  See [Version numbers in the
 Orbit package registry](https://novo-lang.org/docs/registry/semver.html).
 
-## Unreleased
+## 0.1.7 — 2026-11-03
 
 ### Fixed
 
 - A version or requirement number too large for an Int is refused.
+
+This release requires novo 0.23.0 or later.
 
 ## 0.1.6 — 2026-09-26
 
